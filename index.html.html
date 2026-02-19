@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF DIAMONDS STORE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ff-yellow: #ffcc00;
+            --ff-orange: #ff4500;
+            --ff-dark: #0a0a0a;
+            --ff-panel: #1a1a1a;
+            --ff-border: #333;
+            --ff-diamond: #00e5ff;
+            --ff-offer: #ff004c;
+            
+            /* Colores de Bancos */
+            --bank-nvio: #0056b3; /* Azul NVIO */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--ff-dark);
+            color: white;
+            padding-bottom: 60px;
+            background-image: repeating-linear-gradient(45deg, #111 0px, #111 10px, #0a0a0a 10px, #0a0a0a 20px);
+            min-height: 100vh;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--ff-yellow);
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .brand {
+            font-family: 'Black Ops One', cursive;
+            font-size: 2rem;
+            color: var(--ff-yellow);
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+            letter-spacing: 2px;
+        }
+        .brand span { color: white; }
+
+        .controls { display: flex; gap: 15px; align-items: center; }
+
+        .user-panel { display: flex; gap: 10px; align-items: center; }
+
+        .wallet-box {
+            background: #222; border: 1px solid var(--ff-yellow);
+            padding: 5px 15px; border-radius: 4px; font-weight: bold;
+            display: none; align-items: center; gap: 10px;
+            font-family: 'Black Ops One', cursive;
+        }
+
+        .btn-auth {
+            background: transparent; border: 1px solid var(--ff-yellow);
+            color: var(--ff-yellow); padding: 8px 15px; cursor: pointer;
+            font-family: 'Black Ops One', cursive; text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .btn-auth:hover { background: var(--ff-yellow); color: black; }
+
+        .btn-add {
+            background: var(--ff-yellow); border: none; color: black;
+            width: 25px; height: 25px; cursor: pointer; font-weight: bold;
+            display: grid; place-items: center; clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+        }
+
+        .cart-icon { font-size: 1.5rem; cursor: pointer; position: relative; margin-left: 10px; }
+        .badge {
+            position: absolute; top: -5px; right: -8px;
+            background: red; color: white; font-size: 0.7rem;
+            width: 18px; height: 18px; border-radius: 50%;
+            display: grid; place-items: center; font-weight: bold;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            text-align: center; padding: 40px 20px;
+            background: radial-gradient(circle, rgba(255,102,0,0.15) 0%, rgba(0,0,0,0) 70%);
+        }
+        .hero h1 { font-family: 'Black Ops One', cursive; font-size: 2.5rem; margin-bottom: 10px; text-transform: uppercase; }
+        .hero p { color: #888; letter-spacing: 1px; }
+
+        /* --- LAYOUT --- */
+        .container {
+            max-width: 1200px; margin: 0 auto; padding: 20px;
+            display: flex; gap: 30px;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .section-title {
+            grid-column: 1 / -1;
+            font-family: 'Black Ops One'; font-size: 1.5rem;
+            color: var(--ff-yellow); margin: 20px 0 10px 0;
+            border-bottom: 1px solid #333; padding-bottom: 5px;
+        }
+
+        .grid {
+            flex: 3;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--ff-panel);
+            border: 1px solid var(--ff-border);
+            padding: 20px; text-align: center; position: relative;
+            transition: 0.2s; overflow: hidden;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        .card.combo-card {
+            border: 2px solid var(--ff-offer);
+            background: linear-gradient(180deg, #1a1a1a 0%, #2a0000 100%);
+        }
+
+        .offer-badge {
+            position: absolute; top: 0; right: 0;
+            background: var(--ff-offer); color: white;
+            font-size: 0.7rem; font-weight: bold; padding: 5px 10px;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 100%);
+        }
+
+        .card:hover {
+            border-color: var(--ff-yellow);
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.2);
+            transform: translateY(-5px);
+        }
+        .card.combo-card:hover {
+            border-color: var(--ff-offer);
+            box-shadow: 0 0 20px rgba(255, 0, 76, 0.4);
+        }
+
+        .diamond-icon { font-size: 3rem; margin-bottom: 10px; filter: drop-shadow(0 0 5px var(--ff-diamond)); }
+        
+        .amount-title { font-family: 'Black Ops One', cursive; font-size: 1.6rem; color: white; margin-bottom: 5px; }
+        .combo-desc { color: #aaa; font-size: 0.85rem; margin-bottom: 10px; height: 35px; display: flex; align-items: center; justify-content: center; }
+
+        .price-tag { color: var(--ff-yellow); font-size: 1.4rem; font-weight: bold; display: block; margin-bottom: 15px; }
+        .combo-card .price-tag { color: var(--ff-offer); text-shadow: 0 0 5px rgba(255,0,76,0.5); }
+
+        .btn-buy {
+            background: linear-gradient(45deg, #ff9900, #ffcc00);
+            color: black; border: none; width: 100%; padding: 12px;
+            font-weight: bold; text-transform: uppercase; cursor: pointer;
+            font-family: 'Black Ops One', cursive; letter-spacing: 1px;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            transition: 0.2s;
+        }
+        .combo-card .btn-buy {
+            background: linear-gradient(45deg, #ff004c, #ff4500);
+            color: white;
+        }
+        .btn-buy:hover { filter: brightness(1.2); }
+
+        /* --- CART --- */
+        .sidebar {
+            flex: 1; background: #151515; border: 1px solid #333;
+            padding: 20px; height: fit-content; position: sticky; top: 100px;
+        }
+        .sidebar h2 {
+            font-family: 'Black Ops One', cursive; color: var(--ff-orange);
+            border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 15px;
+        }
+        .cart-items { max-height: 300px; overflow-y: auto; margin-bottom: 15px; }
+        .cart-item {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #222; padding: 10px; margin-bottom: 8px; font-size: 0.9rem;
+            border-left: 3px solid var(--ff-yellow);
+        }
+        .btn-checkout {
+            background: white; color: black; width: 100%; border: none;
+            padding: 15px; font-weight: bold; font-family: 'Black Ops One', cursive;
+            cursor: pointer; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+        .btn-checkout:hover { background: var(--ff-yellow); }
+
+        /* --- MODALS --- */
+        .modal-wrap {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 200; justify-content: center; align-items: center;
+        }
+        .modal {
+            background: #1a1a1a; width: 90%; max-width: 500px;
+            padding: 30px; border: 2px solid var(--ff-yellow);
+            position: relative; max-height: 90vh; overflow-y: auto;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.2);
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close-modal { position: absolute; top: 15px; right: 20px; color: white; cursor: pointer; font-size: 1.5rem; }
+        .modal-title { font-family: 'Black Ops One', cursive; color: var(--ff-yellow); margin-bottom: 20px; font-size: 1.8rem; text-align: center; }
+        
+        .data-box { margin-bottom: 20px; }
+        .data-header { 
+            color: white; font-weight: bold; margin-bottom: 10px; 
+            font-family: 'Black Ops One', cursive; letter-spacing: 1px; 
+            border-bottom: 1px solid #333; padding-bottom: 5px;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .copy-item {
+            background: #000; padding: 15px; margin-bottom: 10px;
+            border: 1px solid #333; cursor: pointer; transition: 0.2s;
+            display: flex; flex-direction: column; position: relative;
+        }
+        .copy-item:hover { border-color: white; transform: scale(1.02); }
+        
+        /* Estilos específicos para la Nueva Banca */
+        .bank-nvio { border-left: 5px solid var(--bank-nvio); }
+        
+        .copy-hint { position: absolute; right: 10px; top: 10px; font-size: 0.6rem; color: #555; text-transform: uppercase; }
+
+        .lbl { font-size: 0.8rem; color: #aaa; font-weight: bold; margin-bottom: 3px; }
+        .val { font-family: monospace; color: white; word-break: break-all; font-size: 1rem; letter-spacing: 1px; }
+        
+        .btn-wa {
+            display: block; width: 100%; background: #25d366; color: white;
+            text-align: center; padding: 15px; font-weight: bold; text-decoration: none;
+            font-family: 'Black Ops One', cursive; margin-top: 20px;
+        }
+
+        /* --- AUTH FORMS --- */
+        .auth-form input {
+            width: 100%; padding: 12px; margin-bottom: 15px;
+            background: #222; border: 1px solid #444; color: white;
+            font-family: 'Roboto', sans-serif;
+        }
+        .auth-form input:focus { border-color: var(--ff-yellow); outline: none; }
+        .auth-btn {
+            width: 100%; padding: 12px; background: var(--ff-yellow);
+            color: black; border: none; font-weight: bold; font-family: 'Black Ops One';
+            cursor: pointer; margin-bottom: 10px;
+        }
+        .auth-switch { text-align: center; font-size: 0.9rem; color: #888; }
+        .auth-switch span { color: var(--ff-yellow); cursor: pointer; text-decoration: underline; }
+
+        @media(max-width: 768px) {
+            .container { flex-direction: column; }
+            .sidebar { order: -1; margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">FF <span>STORE</span></div>
+        <div class="controls">
+            <div class="user-panel">
+                <button class="btn-auth" id="btn-login-trigger" onclick="openAuthModal('login')">LOGIN / REGISTRO</button>
+                <div class="wallet-box" id="wallet-display">
+                    <span id="username-display" style="color:#888; font-size:0.8rem; margin-right:5px;">USER</span>
+                    $<span id="wallet">0.00</span>
+                    <button class="btn-add" onclick="checkAuthAndOpenWallet()">+</button>
+                    <button class="btn-add" style="background:red; color:white; margin-left:5px;" onclick="logout()">&#10005;</button>
+                </div>
+            </div>
+            <div class="cart-icon" onclick="scrollToCart()">
+                🛒 <span class="badge" id="count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Tienda Oficial</h1>
+        <p>1,500 DIAMANTES x $100 | OFERTAS EXCLUSIVAS</p>
+    </div>
+
+    <div class="container">
+        <div class="grid" id="grid">
+            </div>
+
+        <div class="sidebar" id="sidebar">
+            <h2>Mochila</h2>
+            <div class="cart-items" id="cart-items">
+                <p style="color:#666; text-align:center;">Mochila vacía</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-weight:bold; margin: 15px 0;">
+                <span>TOTAL:</span>
+                <span id="total" style="color: var(--ff-yellow);">$0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="pay()">Confirmar Compra</button>
+        </div>
+    </div>
+
+    <div class="modal-wrap" id="modal-payment">
+        <div class="modal">
+            <span class="close-modal" onclick="closeModal('modal-payment')">&times;</span>
+            <div class="modal-title">RECARGAR SALDO</div>
+            <p style="color:#aaa; margin-bottom:15px; font-size:0.9rem;">Toca cualquier dato para copiarlo:</p>
+
+            <div class="data-box">
+                <div class="data-header" style="color: var(--ff-yellow);">
+                    🏦 NUEVA BANCA (MÉXICO)
+                </div>
+                
+                <div class="copy-item bank-nvio" onclick="copy('710969000183315124')">
+                    <span class="copy-hint">TOCA PARA COPIAR</span>
+                    <span class="lbl" style="color: #4da6ff;">BANCO: NVIO</span>
+                    <span class="lbl">TITULAR: FRANCISCO HERNANDEZ GONZALEZ</span>
+                    <span class="val">CLABE: 710969000183315124</span>
+                </div>
+            </div>
+
+            <div class="data-box">
+                <div class="data-header">CRIPTOMONEDAS</div>
+                <div class="copy-item" onclick="copy('0xfc7c5f3ebc5e804ad020c37dc50f0e469b463913')">
+                    <span class="lbl">USDT (RED BP20)</span>
+                    <span class="val">0xfc7c5f3ebc5e804ad020c37dc50f0e469b463913</span>
+                </div>
+            </div>
+
+            <a href="#" id="wa-link" target="_blank" class="btn-wa">ENVIAR COMPROBANTE</a>
+        </div>
+    </div>
+
+    <div class="modal-wrap" id="modal-auth">
+        <div class="modal" style="max-width: 400px;">
+            <span class="close-modal" onclick="closeModal('modal-auth')">&times;</span>
+            <div id="form-login" class="auth-form">
+                <div class="modal-title">INICIAR SESIÓN</div>
+                <input type="email" id="login-email" placeholder="Correo Electrónico">
+                <input type="password" id="login-pass" placeholder="Contraseña">
+                <button class="auth-btn" onclick="login()">ENTRAR</button>
+                <div class="auth-switch">¿No tienes cuenta? <span onclick="toggleAuth('register')">Regístrate aquí</span></div>
+            </div>
+            <div id="form-register" class="auth-form" style="display:none;">
+                <div class="modal-title">REGISTRO</div>
+                <input type="text" id="reg-name" placeholder="Nombre de Usuario">
+                <input type="email" id="reg-email" placeholder="Correo Electrónico">
+                <input type="password" id="reg-pass" placeholder="Crear Contraseña">
+                <button class="auth-btn" onclick="register()">CREAR CUENTA</button>
+                <div class="auth-switch">¿Ya tienes cuenta? <span onclick="toggleAuth('login')">Inicia sesión</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURACIÓN DE ITEMS (1500 diams = 100 pesos) ---
+        const items = [
+            { id: 1, amount: 1500, price: 100, type: 'normal', desc: '' },
+            { id: 2, amount: 3100, price: 200, type: 'normal', desc: '+100 DIAMS EXTRA' },
+            { id: 3, amount: 4600, price: 300, type: 'normal', desc: '+100 DIAMS EXTRA' },
+            { id: 4, amount: 8000, price: 500, type: 'normal', desc: '+500 DIAMS EXTRA' },
+            { id: 5, amount: 16500, price: 1000, type: 'normal', desc: '+1500 DIAMS EXTRA' },
+            { id: 6, amount: 35000, price: 2000, type: 'normal', desc: 'PACK MAYORISTA' },
+
+            { id: 101, amount: 2000, price: 150, type: 'combo', desc: '+ 3 CAJAS DE ARMAS', name: 'COMBO INICIAL' },
+            { id: 102, amount: 5000, price: 350, type: 'combo', desc: '+ SALA PRIVADA + PASE', name: 'COMBO PRO' },
+            { id: 103, amount: 10000, price: 700, type: 'combo', desc: '+ SKIN EXCLUSIVA + 5 SALAS', name: 'COMBO VETERANO' },
+            { id: 104, amount: 50000, price: 3000, type: 'combo', desc: 'CUENTA MAXEADA INSTANT', name: 'MEGA WHALE' }
+        ];
+
+        let cart = [];
+        let currentUser = null;
+        const PHONE = "12296558023";
+
+        // --- INICIALIZACIÓN ---
+        window.onload = function() {
+            renderGrid();
+            checkSession();
+        };
+
+        function renderGrid() {
+            const grid = document.getElementById('grid');
+            let html = "";
+
+            const normals = items.filter(i => i.type === 'normal');
+            const combos = items.filter(i => i.type === 'combo');
+
+            html += `<div class="section-title">RECARGAS DIRECTAS</div>`;
+            html += normals.map(i => createCard(i)).join('');
+
+            html += `<div class="section-title" style="color:var(--ff-offer); border-color:var(--ff-offer); margin-top:40px;">COMBOS Y OFERTAS</div>`;
+            html += combos.map(i => createCard(i)).join('');
+
+            grid.innerHTML = html;
+        }
+
+        function createCard(i) {
+            const isCombo = i.type === 'combo';
+            const cssClass = isCombo ? 'card combo-card' : 'card';
+            const badge = isCombo ? '<div class="offer-badge">OFERTA</div>' : '';
+            const title = isCombo ? i.name : `${i.amount.toLocaleString()}`;
+            const subTitle = isCombo ? `💎 ${i.amount.toLocaleString()} + EXTRAS` : '';
+            const desc = i.desc ? `<div class="combo-desc">${i.desc}</div>` : `<div class="combo-desc"></div>`;
+
+            return `
+                <div class="${cssClass}">
+                    ${badge}
+                    <div class="diamond-icon">💎</div>
+                    <div class="amount-title">${title}</div>
+                    ${isCombo ? `<small style="color:#ccc">${subTitle}</small>` : ''}
+                    ${desc}
+                    <span class="price-tag">$${i.price} MXN</span>
+                    <button class="btn-buy" onclick="add(${i.id})">${isCombo ? 'COMPRAR PACK' : 'RECARGAR'}</button>
+                </div>
+            `;
+        }
+
+        // --- AUTH SYSTEM ---
+        function checkSession() {
+            const savedUser = localStorage.getItem('ff_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUIForLogin();
+            }
+        }
+        function updateUIForLogin() {
+            if (currentUser) {
+                document.getElementById('btn-login-trigger').style.display = 'none';
+                document.getElementById('wallet-display').style.display = 'flex';
+                document.getElementById('username-display').innerText = currentUser.name;
+                document.getElementById('wallet').innerText = parseFloat(currentUser.wallet).toFixed(2);
+                closeModal('modal-auth');
+                updateLink();
+            } else {
+                document.getElementById('btn-login-trigger').style.display = 'block';
+                document.getElementById('wallet-display').style.display = 'none';
+            }
+        }
+        function toggleAuth(mode) {
+            document.getElementById(mode === 'register' ? 'form-login' : 'form-register').style.display = 'none';
+            document.getElementById(mode === 'register' ? 'form-register' : 'form-login').style.display = 'block';
+        }
+        function openAuthModal(mode = 'login') {
+            document.getElementById('modal-auth').style.display = 'flex';
+            toggleAuth(mode);
+        }
+        function register() {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const pass = document.getElementById('reg-pass').value;
+            if(!name || !email || !pass) return alert("Faltan datos");
+            
+            let usersDB = JSON.parse(localStorage.getItem('ff_users_db')) || [];
+            if(usersDB.find(u => u.email === email)) return alert("Email ya registrado");
+
+            const newUser = { name, email, pass, wallet: 0.00 };
+            usersDB.push(newUser);
+            localStorage.setItem('ff_users_db', JSON.stringify(usersDB));
+            localStorage.setItem('ff_user', JSON.stringify(newUser));
+            currentUser = newUser;
+            updateUIForLogin();
+        }
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-pass').value;
+            let usersDB = JSON.parse(localStorage.getItem('ff_users_db')) || [];
+            const foundUser = usersDB.find(u => u.email === email && u.pass === pass);
+            if(foundUser) {
+                currentUser = foundUser;
+                localStorage.setItem('ff_user', JSON.stringify(foundUser));
+                updateUIForLogin();
+            } else { alert("Datos incorrectos"); }
+        }
+        function logout() {
+            localStorage.removeItem('ff_user');
+            currentUser = null;
+            location.reload();
+        }
+
+        // --- CART SYSTEM ---
+        function add(id) {
+            const item = items.find(i => i.id === id);
+            cart.push(item);
+            renderCart();
+        }
+        function remove(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+        function renderCart() {
+            const box = document.getElementById('cart-items');
+            const totalEl = document.getElementById('total');
+            document.getElementById('count').innerText = cart.length;
+            
+            let total = 0;
+            if (cart.length === 0) {
+                box.innerHTML = '<p style="color:#666; text-align:center;">Mochila vacía</p>';
+                totalEl.innerText = "$0.00";
+                return;
+            }
+
+            box.innerHTML = cart.map((item, idx) => {
+                total += item.price;
+                let displayName = item.type === 'combo' ? item.name : `${item.amount} 💎`;
+                return `
+                <div class="cart-item">
+                    <div>
+                        <strong>${displayName}</strong><br>
+                        <small style="color:#aaa;">$${item.price}</small>
+                    </div>
+                    <span onclick="remove(${idx})" style="color:red; cursor:pointer; font-weight:bold;">X</span>
+                </div>`;
+            }).join('');
+            totalEl.innerText = `$${total.toFixed(2)}`;
+        }
+
+        function checkAuthAndOpenWallet() {
+            if(!currentUser) { alert("Inicia sesión primero"); openAuthModal('login'); }
+            else { document.getElementById('modal-payment').style.display = 'flex'; }
+        }
+
+        function pay() {
+            const total = cart.reduce((acc, item) => acc + item.price, 0);
+            if(total === 0) return alert("Selecciona algo primero.");
+            if(!currentUser) return openAuthModal('register');
+
+            if(currentUser.wallet >= total) {
+                currentUser.wallet -= total;
+                updateUserWalletInDB(currentUser);
+                document.getElementById('wallet').innerText = currentUser.wallet.toFixed(2);
+                
+                let msg = `Hola soy ${currentUser.name}. Compra:\n`;
+                cart.forEach(i => {
+                    let name = i.type === 'combo' ? `${i.name} (${i.amount}💎)` : `${i.amount} Diamantes`;
+                    msg += `- ${name} ($${i.price})\n`;
+                });
+                msg += `Total: $${total}`;
+                
+                window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+                cart = []; renderCart();
+            } else {
+                alert("Saldo insuficiente.");
+                checkAuthAndOpenWallet();
+            }
+        }
+
+        function updateUserWalletInDB(userObj) {
+            localStorage.setItem('ff_user', JSON.stringify(userObj));
+            let usersDB = JSON.parse(localStorage.getItem('ff_users_db')) || [];
+            let index = usersDB.findIndex(u => u.email === userObj.email);
+            if(index !== -1) {
+                usersDB[index] = userObj;
+                localStorage.setItem('ff_users_db', JSON.stringify(usersDB));
+            }
+        }
+
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function copy(txt) { navigator.clipboard.writeText(txt).then(() => alert("Copiado")); }
+        function updateLink() {
+            if(!currentUser) return;
+            const msg = `Hola, soy ${currentUser.name}. Quiero recargar saldo.`;
+            document.getElementById('wa-link').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+        }
+        function scrollToCart() { document.getElementById('sidebar').scrollIntoView({ behavior: 'smooth' }); }
+    </script>
+</body>
+</html>
